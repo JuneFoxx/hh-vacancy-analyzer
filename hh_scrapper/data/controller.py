@@ -353,10 +353,6 @@ class DataVacancyController:
 
         print(f"[Controller] Найдено вакансий: {len(vacancy_dict)} | Новых: {new_vacancies_count} | Уже было: {existing_vacancies_count}")
 
-        if skills_dict:
-            clean_skills_dict = self.ai_response(skills_dict, query=query)
-            self._save_skills_to_vacancies(clean_skills_dict)
-
         stats = self._calculate_skill_stats(profession, user_request, area_id)
         request_count = self.get_request_stats(query)
         avg_salary = self.get_average_salary(query, area_id)
