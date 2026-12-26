@@ -178,7 +178,7 @@ class DataVacancyController:
 
             skills_objects = []
             for skill_name in cleaned_skills:
-                skill, _ = Skill.objects.get_or_create(name=skill_name)
+                skill, _ = Skill.objects.get_or_create(name__iexact=skill_name, defaults={"name":skill_name})
                 skills_objects.append(skill)
 
             vacancy_obj = Vacancy.objects.filter(id=vacancy_pk).first()
